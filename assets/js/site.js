@@ -772,7 +772,7 @@
     const gbList = guestbook.querySelector("[data-guestbook-list]");
     const gbSubmit = gbForm ? gbForm.querySelector(".guestbook-submit") : null;
     // 部署 guestbook-worker 后，如使用自定义子域名保持默认即可；或改为你的 *.workers.dev 地址
-    const GUESTBOOK_API = "https://api.zsz-blog.top/comments";
+    const GUESTBOOK_API = "https://zsz-blog-guestbook.sizhaozhou.workers.dev/comments";
     const GB_NAME_KEY = "guestbook-name";
 
     const escapeHtml = (str) =>
