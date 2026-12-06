@@ -24,7 +24,7 @@ description: 周思朝的个人技术博客，记录嵌入式 Linux、音视频�
       <p class="hero-lede">这里收集我的一些笔记和项目记录。</p>
       <div class="hero-actions" aria-label="首页操作">
         <a class="button button-primary" href="#notes">阅读文章</a>
-        <a class="button button-primary" href="#projects">项目</a>
+        <a class="button button-secondary" href="#projects">DIY 项目</a>
         <a class="button button-secondary" href="{{ '/about/' | relative_url }}">了解我</a>
       </div>
       {% if latest_post %}
@@ -38,9 +38,9 @@ description: 周思朝的个人技术博客，记录嵌入式 Linux、音视频�
         <div class="bench-board board-back"></div>
         <div class="bench-board board-mid"></div>
         <div class="identity-panel">
-          <div class="panel-header">
-            <span></span>
-            <span></span>
+          <div class="panel-header panel-meta-bar">
+            <span class="panel-status"><i class="status-dot"></i>ONLINE · ZSZ-BLOG.TOP</span>
+            <span class="panel-rev">REV 2.0</span>
           </div>
           <div class="identity-main">
             <div class="avatar-shell" data-avatar-shell>
@@ -48,14 +48,14 @@ description: 周思朝的个人技术博客，记录嵌入式 Linux、音视频�
               <img src="{{ '/assets/images/about/head.jpg' | relative_url }}" alt="" loading="lazy" data-avatar>
             </div>
             <div>
-              <strong>Zhou Sizhao</strong>
-              <small>嵌入式软件工程师</small>
+              <strong>周思朝 · Zhou Sizhao</strong>
+              <small>嵌入式 Linux / 硬件 DIY</small>
             </div>
           </div>
-          <div class="signal-lines">
-            <span style="--w: 74%"></span>
-            <span style="--w: 48%"></span>
-            <span style="--w: 86%"></span>
+          <div class="panel-specs">
+            <div><span>方向</span><strong>Linux · V4L2 · Edge AI</strong></div>
+            <div><span>常用</span><strong>C/C++ · Python · PCB</strong></div>
+            <div><span>归档</span><strong>{{ zh_posts | size }} 篇笔记 · {{ site.projects | size }} 个项目</strong></div>
           </div>
         </div>
       </div>

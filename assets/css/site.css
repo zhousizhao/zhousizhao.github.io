@@ -20,7 +20,7 @@
   --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
   --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --kaiti: "Kaiti SC", "STKaiti", KaiTi, "妤蜂綋", serif;
+  --kaiti: "Kaiti SC", "STKaiti", KaiTi, "楷体", serif;
 }
 
 * {
@@ -3580,5 +3580,231 @@ body::before {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+}
+
+
+/* === EDITORIAL CRAFT & MOBILE OPTIMIZATIONS === */
+
+/* A. De-AI-ify Hero: softer atmospheric pine glow instead of loud SaaS grid */
+.home-hero {
+  background:
+    radial-gradient(62% 72% at 78% 36%, rgba(40, 82, 67, 0.34), transparent 72%),
+    radial-gradient(48% 58% at 16% 84%, rgba(216, 138, 69, 0.08), transparent 70%),
+    var(--pine-950);
+}
+
+.hero-grid {
+  opacity: 0.32;
+  background-size: 64px 64px;
+}
+
+.hero-copy h1 {
+  font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  letter-spacing: -0.015em;
+  white-space: normal;
+}
+
+/* Authentic workbench card: soft layered depth + real engineer metadata */
+.identity-panel {
+  background: linear-gradient(160deg, rgba(20, 42, 36, 0.96), rgba(12, 26, 22, 0.98));
+  border: 1px solid rgba(185, 203, 195, 0.24);
+  border-radius: 10px;
+  box-shadow:
+    0 24px 50px rgba(0, 0, 0, 0.38),
+    0 2px 10px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(247, 245, 236, 0.08);
+}
+
+.panel-meta-bar {
+  align-items: center;
+  padding-bottom: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(185, 203, 195, 0.72);
+}
+
+.panel-meta-bar span {
+  width: auto;
+  height: auto;
+  background: transparent;
+}
+
+.panel-meta-bar span:last-child {
+  width: auto;
+  background: transparent;
+  color: var(--amber);
+}
+
+.panel-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #67c587;
+  box-shadow: 0 0 8px rgba(103, 197, 135, 0.7);
+}
+
+.panel-specs {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(236, 232, 220, 0.14);
+  font-size: 13px;
+}
+
+.panel-specs > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.panel-specs span {
+  color: rgba(185, 203, 195, 0.65);
+  font-family: var(--mono);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.panel-specs strong {
+  color: var(--paper-soft);
+  font-weight: 500;
+  text-align: right;
+}
+
+/* Refined editorial cards */
+.post-item {
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.project-card {
+  border-radius: 10px;
+  box-shadow: 0 8px 22px -14px rgba(16, 35, 30, 0.28);
+}
+
+/* B. Mobile & Touch Optimizations */
+
+/* 1. Responsive table horizontal scroll wrapper */
+.table-scroll {
+  width: 100%;
+  margin: 28px 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 4px;
+}
+
+.table-scroll table {
+  margin: 0;
+  min-width: 520px;
+}
+
+/* 2. Disable heavy fixed SVG grain & sticky hover on touch devices */
+@media (hover: none), (pointer: coarse) {
+  body::before {
+    display: none;
+  }
+
+  .identity-panel::after,
+  .project-card::after {
+    display: none;
+  }
+
+  .button:hover,
+  .project-card:hover .project-icon img,
+  .project-card:hover .project-index {
+    transform: none;
+  }
+
+  .button:active,
+  .project-card:active,
+  .shelf-book:active {
+    transform: scale(0.98);
+  }
+}
+
+/* 3. Narrow-screen layout & safe-area adjustments */
+@media (max-width: 760px) {
+  .nav-actions {
+    gap: 10px;
+  }
+
+  .lang-switch {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .mobile-nav {
+    animation: postFadeIn 200ms ease both;
+  }
+
+  .home-hero {
+    min-height: auto;
+    padding: 56px 0 52px;
+  }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .hero-actions .button {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+
+  .panel-specs > div {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .panel-specs strong {
+    text-align: left;
+  }
+
+  [data-reveal] {
+    transform: translateY(10px);
+    transition-duration: 0.4s;
+  }
+
+  .code-block-wrap pre {
+    padding: 38px 14px 16px;
+    font-size: 13px;
+  }
+
+  .back-to-top {
+    width: 40px;
+    height: 40px;
+    right: 14px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    opacity: 0;
+  }
+
+  .back-to-top.is-visible {
+    opacity: 0.88;
+  }
+
+  .back-to-top svg.progress-ring {
+    width: 40px;
+    height: 40px;
+  }
+
+  .img-lightbox {
+    padding: 16px;
+  }
+
+  .img-lightbox-close {
+    top: calc(14px + env(safe-area-inset-top, 0px));
+    right: 14px;
+    width: 44px;
+    height: 44px;
+    font-size: 26px;
   }
 }

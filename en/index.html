@@ -26,7 +26,7 @@ description: "Zhou Sizhao's personal tech blog covering Embedded Linux, audio/vi
       <p class="hero-lede">A collection of engineering notes and DIY hardware/software projects.</p>
       <div class="hero-actions" aria-label="Home actions">
         <a class="button button-primary" href="#notes">Read Notes</a>
-        <a class="button button-primary" href="#projects">Projects</a>
+        <a class="button button-secondary" href="#projects">DIY Projects</a>
         <a class="button button-secondary" href="{{ '/en/about/' | relative_url }}">About Me</a>
       </div>
       {% if latest_post %}
@@ -40,9 +40,9 @@ description: "Zhou Sizhao's personal tech blog covering Embedded Linux, audio/vi
         <div class="bench-board board-back"></div>
         <div class="bench-board board-mid"></div>
         <div class="identity-panel">
-          <div class="panel-header">
-            <span></span>
-            <span></span>
+          <div class="panel-header panel-meta-bar">
+            <span class="panel-status"><i class="status-dot"></i>ONLINE · ZSZ-BLOG.TOP</span>
+            <span class="panel-rev">REV 2.0</span>
           </div>
           <div class="identity-main">
             <div class="avatar-shell" data-avatar-shell>
@@ -51,13 +51,13 @@ description: "Zhou Sizhao's personal tech blog covering Embedded Linux, audio/vi
             </div>
             <div>
               <strong>Zhou Sizhao</strong>
-              <small>Embedded Software Engineer</small>
+              <small>Embedded Linux / Hardware DIY</small>
             </div>
           </div>
-          <div class="signal-lines">
-            <span style="--w: 74%"></span>
-            <span style="--w: 48%"></span>
-            <span style="--w: 86%"></span>
+          <div class="panel-specs">
+            <div><span>Focus</span><strong>Linux · V4L2 · Edge AI</strong></div>
+            <div><span>Stack</span><strong>C/C++ · Python · PCB</strong></div>
+            <div><span>Archive</span><strong>{{ en_posts | size }} Notes · {{ site.projects_en | size }} Projects</strong></div>
           </div>
         </div>
       </div>

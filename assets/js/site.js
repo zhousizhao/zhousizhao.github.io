@@ -1019,7 +1019,7 @@
             }
           });
         },
-        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+        window.innerWidth <= 760 ? { threshold: 0.02, rootMargin: "0px 0px 40px 0px" } : { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
       );
       revealEls.forEach((el) => io.observe(el));
     }
@@ -1063,5 +1063,17 @@
 
   btn.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+  });
+})();
+
+
+/* === MOBILE TABLE SCROLL WRAPPER === */
+(() => {
+  document.querySelectorAll(".post-content table").forEach((table) => {
+    if (table.parentElement && table.parentElement.classList.contains("table-scroll")) return;
+    const wrap = document.createElement("div");
+    wrap.className = "table-scroll";
+    table.parentNode.insertBefore(wrap, table);
+    wrap.appendChild(table);
   });
 })();
