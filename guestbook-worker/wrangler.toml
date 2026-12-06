@@ -1,0 +1,8 @@
+name = "zsz-blog-guestbook"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zsz-blog-guestbook"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

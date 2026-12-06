@@ -60,3 +60,4 @@ exclude:
   - README.md
   - 写作指南.md
   - scripts/
+  - guestbook-worker/
