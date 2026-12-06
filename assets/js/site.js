@@ -909,6 +909,16 @@
         }, 1800);
       }
     });
+    const langHolder = wrap.closest("[class*='language-']");
+    if (langHolder) {
+      const m = langHolder.className.match(/language-([a-z0-9_+-]+)/i);
+      if (m && m[1] && m[1] !== "plaintext") {
+        const badge = document.createElement("span");
+        badge.className = "code-lang-badge";
+        badge.textContent = m[1];
+        wrap.appendChild(badge);
+      }
+    }
     wrap.appendChild(btn);
   });
 
@@ -955,4 +965,103 @@
       if (e.key === "Escape" && !box.hidden) closeBox();
     });
   }
+})();
+
+
+/* === UI POLISH: SCROLLSPY, REVEAL, SHEEN, BACK-TO-TOP === */
+(() => {
+  const isEn = document.documentElement.lang.toLowerCase().startsWith("en");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 1. Header scroll state & ScrollSpy
+  const header = document.querySelector("[data-site-header]");
+  const navLinks = Array.from(document.querySelectorAll(".desktop-nav a[href*='#']"));
+  const spyTargets = navLinks
+    .map((a) => {
+      const hash = a.getAttribute("href").split("#")[1];
+      const sec = hash ? document.getElementById(hash) : null;
+      return sec ? { link: a, sec } : null;
+    })
+    .filter(Boolean);
+
+  const updateScrollUI = () => {
+    const y = window.scrollY || window.pageYOffset;
+    if (header) header.classList.toggle("is-scrolled", y > 24);
+    if (spyTargets.length) {
+      let active = null;
+      const probe = y + 180;
+      spyTargets.forEach((item) => {
+        if (probe >= item.sec.offsetTop) active = item;
+      });
+      spyTargets.forEach((item) => {
+        item.link.classList.toggle("is-active", item === active);
+      });
+    }
+  };
+  window.addEventListener("scroll", updateScrollUI, { passive: true });
+  updateScrollUI();
+
+  // 2. Scroll reveal for homepage bands & items
+  const revealEls = document.querySelectorAll(
+    ".section-heading, .bookshelf-scene, .post-item, .project-scene, .about-strip-grid"
+  );
+  if (revealEls.length) {
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      revealEls.forEach((el) => el.classList.add("is-revealed"));
+    } else {
+      revealEls.forEach((el) => el.setAttribute("data-reveal", ""));
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      );
+      revealEls.forEach((el) => io.observe(el));
+    }
+  }
+
+  // 3. Pointer-tracking sheen on workbench & project cards
+  if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".identity-panel, .project-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+  }
+
+  // 4. Floating Back-to-Top button with reading progress ring
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "back-to-top";
+  btn.setAttribute("aria-label", isEn ? "Back to top" : "返回顶部");
+  const r = 20;
+  const circ = 2 * Math.PI * r;
+  btn.innerHTML =
+    `<svg class="progress-ring" viewBox="0 0 44 44" aria-hidden="true">` +
+    `<circle cx="22" cy="22" r="${r}" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${circ.toFixed(2)}"></circle>` +
+    `</svg>` +
+    `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>`;
+  document.body.appendChild(btn);
+
+  const ring = btn.querySelector("circle");
+  const updateBackToTop = () => {
+    const y = window.scrollY || window.pageYOffset;
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, y / max));
+    if (ring) ring.style.strokeDashoffset = (circ * (1 - ratio)).toFixed(2);
+    btn.classList.toggle("is-visible", y > 360);
+  };
+  window.addEventListener("scroll", updateBackToTop, { passive: true });
+  updateBackToTop();
+
+  btn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+  });
 })();

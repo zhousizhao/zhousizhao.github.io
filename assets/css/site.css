@@ -3308,3 +3308,277 @@ body.modal-open {
   border-color: var(--amber);
   color: var(--amber);
 }
+
+
+/* === UI POLISH: TEXTURE, MOTION, SHEEN, ROUGE, BACK-TO-TOP === */
+
+/* 1. Subtle paper grain overlay (zero network request) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 2. Header scroll awareness & ScrollSpy active underline */
+.site-header {
+  transition: background-color 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.site-header.is-scrolled {
+  background: rgba(11, 18, 16, 0.92);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+.desktop-nav a {
+  position: relative;
+}
+
+.desktop-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: var(--amber);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.desktop-nav a:hover::after,
+.desktop-nav a[aria-current="page"]::after,
+.desktop-nav a.is-active::after {
+  transform: scaleX(1);
+}
+
+/* 3. Hero staggered entrance */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.home-hero .hero-copy > * {
+  animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.home-hero .hero-copy > *:nth-child(1) { animation-delay: 40ms; }
+.home-hero .hero-copy > *:nth-child(2) { animation-delay: 110ms; }
+.home-hero .hero-copy > *:nth-child(3) { animation-delay: 180ms; }
+.home-hero .hero-copy > *:nth-child(4) { animation-delay: 250ms; }
+.home-hero .hero-copy > *:nth-child(5) { animation-delay: 320ms; }
+
+.home-hero .hero-visual {
+  animation: heroRise 0.78s cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+/* 4. Signal lines subtle breathing */
+@keyframes signalPulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.04);
+  }
+}
+
+.signal-lines span {
+  transform-origin: left center;
+  animation: signalPulse 3.2s ease-in-out infinite;
+}
+
+.signal-lines span:nth-child(2) { animation-delay: 0.6s; }
+.signal-lines span:nth-child(3) { animation-delay: 1.2s; }
+
+/* 5. Pointer-tracking specular sheen on Workbench & Project Cards */
+.identity-panel,
+.project-card {
+  overflow: hidden;
+}
+
+.identity-panel::after,
+.project-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(216, 138, 69, 0.14),
+    transparent 65%
+  );
+  transition: opacity 220ms ease;
+}
+
+.identity-panel:hover::after,
+.project-card:hover::after {
+  opacity: 1;
+}
+
+.project-card .project-icon img {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .project-icon img {
+  transform: scale(1.07);
+}
+
+.project-card .project-index {
+  transition: color 200ms ease, transform 200ms ease;
+}
+
+.project-card:hover .project-index {
+  color: var(--amber-dark);
+  transform: translateX(-2px);
+}
+
+/* 6. Scroll reveal & post filter animation */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes postFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.post-item.is-filtering {
+  animation: postFadeIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 7. Code block language badge & Pine-Amber Rouge syntax colors */
+.code-lang-badge {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  z-index: 2;
+  color: rgba(185, 203, 195, 0.56);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.highlight .c,
+.highlight .c1,
+.highlight .cm,
+.highlight .cp { color: #789186; font-style: italic; }
+.highlight .k,
+.highlight .kd,
+.highlight .kn,
+.highlight .kp,
+.highlight .kr,
+.highlight .kt { color: #e29b58; font-weight: 600; }
+.highlight .s,
+.highlight .s1,
+.highlight .s2,
+.highlight .sb,
+.highlight .sc,
+.highlight .sh { color: #9ad1b9; }
+.highlight .m,
+.highlight .mi,
+.highlight .mf,
+.highlight .mh,
+.highlight .mo { color: #f0c987; }
+.highlight .nb,
+.highlight .nc,
+.highlight .nf,
+.highlight .nn { color: #b9dfd2; }
+.highlight .nv,
+.highlight .vi,
+.highlight .vg { color: #f4e6cf; }
+.highlight .o,
+.highlight .p { color: #a7bab1; }
+.highlight .err { color: #f28b82; background: transparent; }
+
+/* 8. Floating Back-to-Top button with reading progress ring */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(185, 203, 195, 0.25);
+  border-radius: 50%;
+  background: rgba(16, 35, 30, 0.9);
+  color: var(--paper-soft);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px) scale(0.92);
+  pointer-events: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+  transition: opacity 220ms ease, transform 220ms ease, border-color 180ms ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.back-to-top svg.progress-ring {
+  position: absolute;
+  inset: -1px;
+  width: 44px;
+  height: 44px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.back-to-top .progress-ring circle {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero .hero-copy > *,
+  .home-hero .hero-visual,
+  .signal-lines span,
+  .post-item.is-filtering {
+    animation: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
