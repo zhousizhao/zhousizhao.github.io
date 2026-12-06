@@ -888,6 +888,10 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name, body: text, hp: gbHp ? gbHp.value : "" }),
           });
+          if (res.status === 429) {
+            showNote(isEn ? "Too many requests—please wait 30 seconds and try again." : "发送太频繁了，请等 30 秒后再试。");
+            return;
+          }
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           gbInput.value = "";
           try {
