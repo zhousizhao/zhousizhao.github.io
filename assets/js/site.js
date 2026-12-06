@@ -772,7 +772,7 @@
     const gbList = guestbook.querySelector("[data-guestbook-list]");
     const gbSubmit = gbForm ? gbForm.querySelector(".guestbook-submit") : null;
     // 部署 guestbook-worker 后，如使用自定义子域名保持默认即可；或改为你的 *.workers.dev 地址
-    const GUESTBOOK_API = "https://zsz-blog-guestbook.sizhaozhou.workers.dev/comments";
+    const GUESTBOOK_API = "https://api.zsz-blog.top/comments";
     const GB_NAME_KEY = "guestbook-name";
 
     const escapeHtml = (str) =>
@@ -842,9 +842,19 @@
       gbNote.hidden = !msg;
     };
 
+    const fetchWithTimeout = async (url, options = {}, ms = 10000) => {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        return await fetch(url, { ...options, signal: ctrl.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
     const loadMessages = async () => {
       try {
-        const res = await fetch(GUESTBOOK_API, { headers: { Accept: "application/json" } });
+        const res = await fetchWithTimeout(GUESTBOOK_API, { headers: { Accept: "application/json" } });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         renderMessages(await res.json());
       } catch (e) {
@@ -873,7 +883,7 @@
           gbSubmit.textContent = isEn ? "Posting..." : "发布中…";
         }
         try {
-          const res = await fetch(GUESTBOOK_API, {
+          const res = await fetchWithTimeout(GUESTBOOK_API, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name, body: text, hp: gbHp ? gbHp.value : "" }),
