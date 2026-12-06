@@ -39,11 +39,7 @@ description: "Zhou Sizhao's personal tech blog covering Embedded Linux, audio/vi
         <div class="bench-shadow"></div>
         <div class="bench-board board-back"></div>
         <div class="bench-board board-mid"></div>
-        <div class="identity-panel">
-          <div class="panel-header">
-            <span></span>
-            <span></span>
-          </div>
+        <div class="identity-panel identity-panel-clean">
           <div class="identity-main">
             <div class="avatar-shell" data-avatar-shell>
               <span class="avatar-fallback">ZSZ</span>
@@ -54,13 +50,19 @@ description: "Zhou Sizhao's personal tech blog covering Embedded Linux, audio/vi
               <small>Embedded Software Engineer</small>
             </div>
           </div>
-          <div class="signal-lines">
-            <span style="--w: 74%"></span>
-            <span style="--w: 48%"></span>
-            <span style="--w: 86%"></span>
+          <div class="panel-counters">
+            <a class="panel-counter" href="#notes">
+              <strong>{{ en_posts | size }}</strong>
+              <span>Notes</span>
+            </a>
+            <a class="panel-counter" href="#projects">
+              <strong>{{ site.projects_en | size }}</strong>
+              <span>Projects</span>
+            </a>
           </div>
         </div>
       </div>
+    </div>
     </div>
       </div>
     </div>

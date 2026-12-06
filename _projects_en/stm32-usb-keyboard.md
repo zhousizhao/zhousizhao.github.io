@@ -6,8 +6,8 @@ icon: cpu
 image: /assets/images/project/stm32-usb-keyboard/stm32-usb-keyboard.webp
 link: https://oshwhub.com/article/laboratory-stm32usb-keypad-hubei-university-of-arts-and-science-institute-of-technology
 alt_url: /projects/stm32-usb-keyboard/
+source_hash: bd371a43548cc18a
 ---
-
 A custom USB macro keypad built around the **STM32F103C8T6**, featuring 7 mechanical keys, 1 rotary encoder, a 1.3-inch (or 0.96-inch) OLED display, and per-key RGB underglow.
 
 ## Key Circuits

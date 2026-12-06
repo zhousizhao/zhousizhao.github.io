@@ -59,3 +59,4 @@ exclude:
   - Gemfile.lock
   - README.md
   - 写作指南.md
+  - scripts/

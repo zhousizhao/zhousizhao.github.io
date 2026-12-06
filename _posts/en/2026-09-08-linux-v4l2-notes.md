@@ -5,8 +5,8 @@ categories: Embedded Linux
 tags: [Linux, V4L2, Camera, Driver, Rockchip]
 excerpt: "Clarifying the roles of video, media, and subdev nodes in Linux V4L2, plus a step-by-step media-ctl workflow for tracing SoC camera pipelines."
 alt_url: /posts/2026/09/08/linux-v4l2-notes/
+source_hash: 64da245daf037a6f
 ---
-
 ## Video Nodes & Media Subsystem Basics
 
 In the Linux Media subsystem, a camera pipeline is split into three layers: data streaming, topology management, and hardware sub-device control.

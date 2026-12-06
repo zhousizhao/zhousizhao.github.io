@@ -5,8 +5,8 @@ categories: Tech Stack
 tags: [CMake, Build System]
 excerpt: "Practical CMake notes covering target-based linking, visibility scopes, GLOB source collection, find_package, add_subdirectory, and cross-compilation sysroots."
 alt_url: /posts/2026/09/08/cmake-modular-build-notes/
+source_hash: 01ccfafb77d4942e
 ---
-
 ## Library Linking & Visibility Scopes
 
 In CMake, library linking targets prebuilt shared libraries (e.g. `libcjson.so`) or static libraries rather than raw source files.

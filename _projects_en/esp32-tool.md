@@ -6,8 +6,8 @@ icon: cpu
 image: /assets/images/project/esp32-tool/esp32-tool.jpg
 link: https://oshwhub.com/zhousizhao666/esp32-portable-multifunction-too
 alt_url: /projects/esp32-tool/
+source_hash: 667e94c941550dc2
 ---
-
 This project uses an **ESP32-S3** as the main MCU paired with a compact 1.69-inch LCD display. Power management is handled by a **TP4056** charger, alongside an **INA226** for 0–36V voltage/current measurement and an **MPU6050** IMU (reserved for shake-to-switch-screen gestures).
 
 Main features:
