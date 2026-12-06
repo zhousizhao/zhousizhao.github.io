@@ -744,7 +744,7 @@
 
     const renderMessages = (items) => {
       if (!items.length) {
-        renderStatus("还没有留言，来抢个沙发。");
+        renderStatus(document.documentElement.lang.startsWith("en") ? "No messages yet. Be the first to say hi!" : "还没有留言，来抢个沙发。");
         return;
       }
       gbList.innerHTML = "";
@@ -754,7 +754,7 @@
 
         const avatar = document.createElement("div");
         avatar.className = "guestbook-avatar";
-        const login = item.user || "访客";
+        const login = item.user || (document.documentElement.lang.startsWith("en") ? "Guest" : "访客");
         if (item.avatar && /^https:\/\//.test(item.avatar)) {
           const img = document.createElement("img");
           img.src = item.avatar;
@@ -834,7 +834,7 @@
               it.title.startsWith(GB_PREFIX)
           )
           .map((it) => ({
-            user: it.user && it.user.login ? it.user.login : "访客",
+            user: it.user && it.user.login ? it.user.login : (document.documentElement.lang.startsWith("en") ? "Guest" : "访客"),
             avatar: it.user && it.user.avatar_url ? it.user.avatar_url : "",
             created_at: it.created_at,
             body: it.body || "",
@@ -844,7 +844,7 @@
         renderMessages(items);
       } catch (e) {
         renderStatus(
-          `留言加载失败，也可以直接到 <a href="https://github.com/${GB_REPO}/issues" target="_blank" rel="noopener">GitHub Issues</a> 查看。`
+          (document.documentElement.lang.startsWith("en") ? `Failed to load messages. View directly on <a href="https://github.com/${GB_REPO}/issues" target="_blank" rel="noopener">GitHub Issues</a>.` : `留言加载失败，也可以直接到 <a href="https://github.com/${GB_REPO}/issues" target="_blank" rel="noopener">GitHub Issues</a> 查看。`)
         );
       }
     };
@@ -859,6 +859,7 @@
         const url =
           `https://github.com/${GB_REPO}/issues/new` +
           `?title=${encodeURIComponent(GB_PREFIX)}` +
+          `&labels=guestbook` +
           `&body=${encodeURIComponent(text)}`;
         window.open(url, "_blank", "noopener");
         gbInput.value = "";
@@ -870,5 +871,88 @@
         }
       });
     }
+  }
+})();
+
+
+/* === ENHANCEMENTS: CODE COPY & LIGHTBOX === */
+(() => {
+  const isEn = document.documentElement.lang.toLowerCase().startsWith("en");
+
+  // 1. Code block copy buttons
+  document.querySelectorAll(".post-content pre").forEach((pre) => {
+    if (pre.parentElement && pre.parentElement.classList.contains("code-block-wrap")) return;
+    const wrap = document.createElement("div");
+    wrap.className = "code-block-wrap";
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "code-copy-btn";
+    btn.textContent = isEn ? "Copy" : "复制";
+    btn.setAttribute("aria-label", isEn ? "Copy code" : "复制代码");
+    btn.addEventListener("click", async () => {
+      const code = pre.querySelector("code") ? pre.querySelector("code").innerText : pre.innerText;
+      try {
+        await navigator.clipboard.writeText(code);
+        btn.textContent = isEn ? "Copied" : "已复制";
+        btn.classList.add("is-copied");
+        setTimeout(() => {
+          btn.textContent = isEn ? "Copy" : "复制";
+          btn.classList.remove("is-copied");
+        }, 1800);
+      } catch (err) {
+        btn.textContent = isEn ? "Failed" : "复制失败";
+        setTimeout(() => {
+          btn.textContent = isEn ? "Copy" : "复制";
+        }, 1800);
+      }
+    });
+    wrap.appendChild(btn);
+  });
+
+  // 2. Image lightbox in post/project content
+  const contentImgs = document.querySelectorAll(".post-content img");
+  if (contentImgs.length) {
+    const box = document.createElement("div");
+    box.className = "img-lightbox";
+    box.hidden = true;
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.innerHTML =
+      `<button type="button" class="img-lightbox-close" aria-label="${isEn ? "Close image" : "关闭大图"}">&times;</button>` +
+      `<img class="img-lightbox-img" src="" alt="">` +
+      `<p class="img-lightbox-caption"></p>`;
+    document.body.appendChild(box);
+
+    const boxImg = box.querySelector(".img-lightbox-img");
+    const boxCap = box.querySelector(".img-lightbox-caption");
+    const closeBtn = box.querySelector(".img-lightbox-close");
+
+    const closeBox = () => {
+      box.hidden = true;
+      boxImg.src = "";
+      document.body.style.overflow = "";
+    };
+
+    contentImgs.forEach((img) => {
+      img.addEventListener("click", () => {
+        boxImg.src = img.currentSrc || img.src;
+        boxImg.alt = img.alt || "";
+        boxCap.textContent = img.alt || "";
+        boxCap.hidden = !img.alt;
+        box.hidden = false;
+        document.body.style.overflow = "hidden";
+      });
+    });
+
+    closeBtn.addEventListener("click", closeBox);
+    box.addEventListener("click", (e) => {
+      if (e.target === box) closeBox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !box.hidden) closeBox();
+    });
   }
 })();

@@ -1,11 +1,20 @@
 ---
 layout: default
 ---
-{% assign post_category = page.categories | first | default: page.category | default: "工程笔记" %}
+{% assign is_en = false %}
+{% if page.lang == "en" %}{% assign is_en = true %}{% endif %}
+{% if is_en %}
+  {% assign default_cat = "Engineering Notes" %}
+  {% assign lang_posts = site.posts | where: "lang", "en" %}
+{% else %}
+  {% assign default_cat = "工程笔记" %}
+  {% assign lang_posts = site.posts | where_exp: "p", "p.lang != 'en'" %}
+{% endif %}
+{% assign post_category = page.categories | first | default: page.category | default: default_cat %}
 <article class="post-shell">
   <div class="article-progress" aria-hidden="true"><span></span></div>
   <div class="post-topline container">
-    <a class="quiet-link" href="{{ '/' | relative_url }}#notes">返回文章列表</a>
+    <a class="quiet-link" href="{% if is_en %}{{ '/en/' | relative_url }}#notes{% else %}{{ '/' | relative_url }}#notes{% endif %}">{% if is_en %}Back to notes{% else %}返回文章列表{% endif %}</a>
     <span>{{ page.date | date: "%Y.%m.%d" }}</span>
   </div>
 
@@ -15,22 +24,22 @@ layout: default
     {% if page.excerpt %}
       <p class="post-lead">{{ page.excerpt | strip_html }}</p>
     {% endif %}
-    <div class="post-meta" aria-label="文章信息">
-      <span>{{ site.author }}</span>
+    <div class="post-meta" aria-label="{% if is_en %}Post info{% else %}文章信息{% endif %}">
+      <span>{% if is_en %}{{ site.author_en | default: site.author }}{% else %}{{ site.author }}{% endif %}</span>
       {% if page.tags %}<span>{{ page.tags | join: " / " }}</span>{% endif %}
     </div>
   </header>
 
   <details class="post-toc-inline container" data-post-toc-inline hidden>
-    <summary>本文目录</summary>
-    <nav class="post-toc-list" aria-label="本文目录" data-post-toc-mobile></nav>
+    <summary>{% if is_en %}Table of Contents{% else %}本文目录{% endif %}</summary>
+    <nav class="post-toc-list" aria-label="{% if is_en %}Table of Contents{% else %}本文目录{% endif %}" data-post-toc-mobile></nav>
   </details>
 
   <div class="post-body">
     <aside class="post-side">
       <div class="post-toc" data-post-toc hidden>
-        <p class="post-toc-title">本文目录</p>
-        <nav class="post-toc-list" aria-label="本文目录" data-post-toc-desktop></nav>
+        <p class="post-toc-title">{% if is_en %}Contents{% else %}本文目录{% endif %}</p>
+        <nav class="post-toc-list" aria-label="{% if is_en %}Contents{% else %}本文目录{% endif %}" data-post-toc-desktop></nav>
       </div>
     </aside>
     <div class="post-content">
@@ -38,11 +47,11 @@ layout: default
     </div>
     <aside class="post-side post-side-right">
       <div class="post-book">
-        <p class="post-toc-title">本书目录 · {{ post_category }}</p>
-        <nav class="post-book-list" aria-label="本书目录">
-          {% assign book_posts = site.posts | reverse %}
+        <p class="post-toc-title">{% if is_en %}Notebook · {% else %}本书目录 · {% endif %}{{ post_category }}</p>
+        <nav class="post-book-list" aria-label="{% if is_en %}Notebook index{% else %}本书目录{% endif %}">
+          {% assign book_posts = lang_posts | reverse %}
           {% for book_post in book_posts %}
-            {% assign book_post_category = book_post.categories | first | default: book_post.category | default: "工程笔记" %}
+            {% assign book_post_category = book_post.categories | first | default: book_post.category | default: default_cat %}
             {% if book_post_category == post_category %}
               <a class="post-book-link{% if book_post.url == page.url %} is-current{% endif %}" href="{{ book_post.url | relative_url }}"{% if book_post.url == page.url %} aria-current="page"{% endif %}>
                 <span>{{ book_post.date | date: "%m.%d" }}</span>
@@ -55,19 +64,30 @@ layout: default
     </aside>
   </div>
 
-  <nav class="post-neighbors container" aria-label="相邻文章">
-    {% if page.previous %}
-      <a class="neighbor-link" href="{{ page.previous.url | relative_url }}">
-        <span>上一篇</span>
-        <strong>{{ page.previous.title }}</strong>
+  {% assign prev_post = nil %}
+  {% assign next_post = nil %}
+  {% for item in lang_posts %}
+    {% if item.url == page.url %}
+      {% assign prev_idx = forloop.index0 | plus: 1 %}
+      {% assign next_idx = forloop.index0 | minus: 1 %}
+      {% if prev_idx < lang_posts.size %}{% assign prev_post = lang_posts[prev_idx] %}{% endif %}
+      {% if next_idx >= 0 %}{% assign next_post = lang_posts[next_idx] %}{% endif %}
+    {% endif %}
+  {% endfor %}
+
+  <nav class="post-neighbors container" aria-label="{% if is_en %}Adjacent posts{% else %}相邻文章{% endif %}">
+    {% if prev_post %}
+      <a class="neighbor-link" href="{{ prev_post.url | relative_url }}">
+        <span>{% if is_en %}Previous{% else %}上一篇{% endif %}</span>
+        <strong>{{ prev_post.title }}</strong>
       </a>
     {% else %}
       <span></span>
     {% endif %}
-    {% if page.next %}
-      <a class="neighbor-link next" href="{{ page.next.url | relative_url }}">
-        <span>下一篇</span>
-        <strong>{{ page.next.title }}</strong>
+    {% if next_post %}
+      <a class="neighbor-link next" href="{{ next_post.url | relative_url }}">
+        <span>{% if is_en %}Next{% else %}下一篇{% endif %}</span>
+        <strong>{{ next_post.title }}</strong>
       </a>
     {% endif %}
   </nav>

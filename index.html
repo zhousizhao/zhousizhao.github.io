@@ -1,11 +1,13 @@
 ---
 layout: default
 title: 首页
+alt_url: /en/
 description: 周思朝的个人技术博客，记录嵌入式 Linux、音视频链路、边缘 AI 与工程实践。
 ---
-{% assign latest_post = site.posts | first %}
+{% assign zh_posts = site.posts | where_exp: "p", "p.lang != 'en'" %}
+{% assign latest_post = zh_posts | first %}
 {% assign shelf_category_names = "" %}
-{% for post in site.posts %}
+{% for post in zh_posts %}
   {% assign post_category = post.categories | first | default: post.category | default: "工程笔记" %}
   {% assign category_marker = post_category | append: "|" %}
   {% unless shelf_category_names contains category_marker %}
@@ -17,7 +19,7 @@ description: 周思朝的个人技术博客，记录嵌入式 Linux、音视频�
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="container hero-layout">
     <div class="hero-copy">
-      <p class="hero-kicker">一个励志成为全栈工程师的小白</p>
+      <p class="hero-kicker">一个立志成为全栈工程师的小白</p>
       <h1 id="home-title">周思朝的个人博客</h1>
       <p class="hero-lede">这里收集我的一些笔记和项目记录。</p>
       <div class="hero-actions" aria-label="首页操作">
@@ -43,7 +45,7 @@ description: 周思朝的个人技术博客，记录嵌入式 Linux、音视频�
           <div class="identity-main">
             <div class="avatar-shell" data-avatar-shell>
               <span class="avatar-fallback">ZSZ</span>
-              <img src="/assets/images/about/head.jpg" alt="" loading="lazy" data-avatar>
+              <img src="{{ '/assets/images/about/head.jpg' | relative_url }}" alt="" loading="lazy" data-avatar>
             </div>
             <div>
               <strong>Zhou Sizhao</strong>
@@ -89,7 +91,7 @@ description: 周思朝的个人技术博客，记录嵌入式 Linux、音视频�
             {% for category in shelf_categories %}
               {% assign tone_index = forloop.index | modulo: 4 | plus: 1 %}
               {% assign category_count = 0 %}
-              {% for post in site.posts %}
+              {% for post in zh_posts %}
                 {% assign post_category = post.categories | first | default: post.category | default: "工程笔记" %}
                 {% if post_category == category %}
                   {% assign category_count = category_count | plus: 1 %}
@@ -126,7 +128,7 @@ description: 周思朝的个人技术博客，记录嵌入式 Linux、音视频�
     <div class="filter-row" role="toolbar" aria-label="按分类筛选文章">
       <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
       {% assign rendered_categories = "" %}
-      {% for post in site.posts %}
+      {% for post in zh_posts %}
         {% assign category = post.categories | first | default: post.category | default: "工程笔记" %}
         {% assign marker = category | append: "|" %}
         {% unless rendered_categories contains marker %}
@@ -137,7 +139,7 @@ description: 周思朝的个人技术博客，记录嵌入式 Linux、音视频�
     </div>
 
     <div class="post-index">
-      {% for post in site.posts %}
+      {% for post in zh_posts %}
         {% assign category = post.categories | first | default: post.category | default: "工程笔记" %}
         <article class="post-item" data-category="{{ category | escape }}">
           <time datetime="{{ post.date | date_to_xmlschema }}">
@@ -218,7 +220,7 @@ description: 周思朝的个人技术博客，记录嵌入式 Linux、音视频�
           <button class="notebook-close" type="button" data-notebook-close>关闭</button>
         </div>
         <div class="notebook-article-list">
-          {% for post in site.posts %}
+          {% for post in zh_posts %}
             {% assign category = post.categories | first | default: post.category | default: "工程笔记" %}
             <a class="notebook-article" href="{{ post.url | relative_url }}" data-modal-post data-category="{{ category | escape }}">
               <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>

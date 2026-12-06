@@ -1,32 +1,49 @@
+{% assign is_en = false %}
+{% if page.lang == "en" %}{% assign is_en = true %}{% endif %}
+{% if is_en %}
+  {% assign home_url = '/en/' | relative_url %}
+  {% assign about_url = '/en/about/' | relative_url %}
+  {% assign switch_url = page.alt_url | default: '/' | relative_url %}
+  {% assign switch_label = '中文' %}
+  {% assign switch_aria = '切换到中文版' %}
+{% else %}
+  {% assign home_url = '/' | relative_url %}
+  {% assign about_url = '/about/' | relative_url %}
+  {% assign switch_url = page.alt_url | default: '/en/' | relative_url %}
+  {% assign switch_label = 'EN' %}
+  {% assign switch_aria = 'Switch to English' %}
+{% endif %}
 <header class="site-header" data-site-header>
   <div class="container nav-shell">
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="回到首页">
+    <a class="brand" href="{{ home_url }}" aria-label="{% if is_en %}Back to home{% else %}回到首页{% endif %}">
       <span class="brand-mark" aria-hidden="true">zsz</span>
       <span class="brand-copy">
-        <strong>周思朝</strong>
-        <small>个人博客</small>
+        <strong>{% if is_en %}Zhou Sizhao{% else %}周思朝{% endif %}</strong>
+        <small>{% if is_en %}Personal Blog{% else %}个人博客{% endif %}</small>
       </span>
     </a>
 
-    <nav class="desktop-nav" aria-label="主导航">
-      <a href="{{ '/' | relative_url }}#notes">文章</a>
-      <a href="{{ '/' | relative_url }}#projects">项目</a>
-      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>关于</a>
+    <nav class="desktop-nav" aria-label="{% if is_en %}Main navigation{% else %}主导航{% endif %}">
+      <a href="{{ home_url }}#notes">{% if is_en %}Notes{% else %}文章{% endif %}</a>
+      <a href="{{ home_url }}#projects">{% if is_en %}Projects{% else %}项目{% endif %}</a>
+      <a href="{{ about_url }}"{% if page.url == '/about/' or page.url == '/en/about/' %} aria-current="page"{% endif %}>{% if is_en %}About{% else %}关于{% endif %}</a>
     </nav>
 
     <div class="nav-actions">
+      <a class="lang-switch" href="{{ switch_url }}" aria-label="{{ switch_aria }}" title="{{ switch_aria }}">{{ switch_label }}</a>
       <a class="github-link" href="https://github.com/zhousizhao" target="_blank" rel="noreferrer">GitHub</a>
-      <button class="nav-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false" aria-label="打开导航菜单" data-nav-toggle>
+      <button class="nav-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false" aria-label="{% if is_en %}Open menu{% else %}打开导航菜单{% endif %}" data-nav-toggle>
         <span></span>
         <span></span>
       </button>
     </div>
   </div>
 
-  <nav id="mobile-nav" class="mobile-nav" aria-label="移动端导航" hidden data-mobile-nav>
-    <a href="{{ '/' | relative_url }}#notes">文章</a>
-    <a href="{{ '/' | relative_url }}#projects">项目</a>
-    <a href="{{ '/about/' | relative_url }}">关于</a>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="{% if is_en %}Mobile navigation{% else %}移动端导航{% endif %}" hidden data-mobile-nav>
+    <a href="{{ home_url }}#notes">{% if is_en %}Notes{% else %}文章{% endif %}</a>
+    <a href="{{ home_url }}#projects">{% if is_en %}Projects{% else %}项目{% endif %}</a>
+    <a href="{{ about_url }}">{% if is_en %}About{% else %}关于{% endif %}</a>
+    <a href="{{ switch_url }}">{{ switch_aria }}</a>
     <a href="https://github.com/zhousizhao" target="_blank" rel="noreferrer">GitHub</a>
   </nav>
 </header>

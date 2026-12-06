@@ -1,0 +1,257 @@
+---
+layout: default
+title: Home
+lang: en
+permalink: /en/
+alt_url: /
+description: "Zhou Sizhao's personal tech blog covering Embedded Linux, audio/video pipelines, edge AI, and hardware/software DIY."
+---
+{% assign en_posts = site.posts | where: "lang", "en" %}
+{% assign latest_post = en_posts | first %}
+{% assign shelf_category_names = "" %}
+{% for post in en_posts %}
+  {% assign post_category = post.categories | first | default: post.category | default: "Engineering Notes" %}
+  {% assign category_marker = post_category | append: "|" %}
+  {% unless shelf_category_names contains category_marker %}
+    {% assign shelf_category_names = shelf_category_names | append: category_marker %}
+  {% endunless %}
+{% endfor %}
+{% assign shelf_categories = shelf_category_names | split: "|" %}
+<section class="home-hero" aria-labelledby="home-title">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="container hero-layout">
+    <div class="hero-copy">
+      <p class="hero-kicker">Aspiring full-stack engineer, tinkering between hardware and Linux</p>
+      <h1 id="home-title">Zhou Sizhao's Blog</h1>
+      <p class="hero-lede">A collection of engineering notes and DIY hardware/software projects.</p>
+      <div class="hero-actions" aria-label="Home actions">
+        <a class="button button-primary" href="#notes">Read Notes</a>
+        <a class="button button-primary" href="#projects">Projects</a>
+        <a class="button button-secondary" href="{{ '/en/about/' | relative_url }}">About Me</a>
+      </div>
+      {% if latest_post %}
+        <p class="latest-note">Latest note: <a href="{{ latest_post.url | relative_url }}">{{ latest_post.title }}</a></p>
+      {% endif %}
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="workbench" data-tilt>
+        <div class="bench-shadow"></div>
+        <div class="bench-board board-back"></div>
+        <div class="bench-board board-mid"></div>
+        <div class="identity-panel">
+          <div class="panel-header">
+            <span></span>
+            <span></span>
+          </div>
+          <div class="identity-main">
+            <div class="avatar-shell" data-avatar-shell>
+              <span class="avatar-fallback">ZSZ</span>
+              <img src="{{ '/assets/images/about/head.jpg' | relative_url }}" alt="" loading="lazy" data-avatar>
+            </div>
+            <div>
+              <strong>Zhou Sizhao</strong>
+              <small>Embedded Software Engineer</small>
+            </div>
+          </div>
+          <div class="signal-lines">
+            <span style="--w: 74%"></span>
+            <span style="--w: 48%"></span>
+            <span style="--w: 86%"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="notes" class="section-band notes-section" aria-labelledby="notes-title">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">Notes</p>
+        <h2 id="notes-title">Field Notes &amp; Logs</h2>
+      </div>
+      <p>Run into a problem, solve it, and write down what mattered.</p>
+    </div>
+
+    <div class="bookshelf-intro">
+      <p>Each notebook on the shelf corresponds to a real topic. Pick one to open its index.</p>
+      <span>{{ shelf_categories | size }} Notebooks</span>
+    </div>
+
+    <div class="bookshelf-scene" data-shelf-scene>
+      <div class="bookshelf-depth" data-bookshelf-tilt>
+        <div class="bookshelf" role="list" aria-label="Note categories bookshelf">
+          <div class="shelf-back"></div>
+          <div class="shelf-side shelf-side-left"></div>
+          <div class="shelf-side shelf-side-right"></div>
+          <div class="shelf-plank shelf-plank-top"></div>
+          <div class="shelf-plank shelf-plank-bottom"></div>
+          <div class="shelf-label">FIELD NOTES</div>
+          <div class="shelf-books">
+            {% for category in shelf_categories %}
+              {% assign tone_index = forloop.index | modulo: 4 | plus: 1 %}
+              {% assign category_count = 0 %}
+              {% for post in en_posts %}
+                {% assign post_category = post.categories | first | default: post.category | default: "Engineering Notes" %}
+                {% if post_category == category %}
+                  {% assign category_count = category_count | plus: 1 %}
+                {% endif %}
+              {% endfor %}
+              {% case category %}
+                {% when "Embedded Linux Driver" %}
+                  {% assign category_description = "Learning notes and debugging logs on Embedded Linux kernel drivers." %}
+                {% when "Embedded Linux" %}
+                  {% assign category_description = "Notes on Embedded Linux userspace applications, V4L2, and media pipelines." %}
+                {% when "Audio & Video" %}
+                  {% assign category_description = "Notes on audio/video capture, encoding, and streaming pipelines." %}
+                {% when "Tech Stack" %}
+                  {% assign category_description = "Build systems, C++, and tooling notes picked up along the way." %}
+                {% else %}
+                  {% assign category_description = "Ongoing notes covering problems, verification steps, and takeaways." %}
+              {% endcase %}
+              <button class="shelf-book book-tone-{{ tone_index }}" type="button" role="listitem" data-book-category="{{ category | escape }}" data-book-title="{{ category | escape }}" data-book-description="{{ category_description | escape }}" aria-pressed="false">
+                <span class="book-face book-back" aria-hidden="true"></span>
+                <span class="book-face book-pages" aria-hidden="true"></span>
+                <span class="book-face book-top" aria-hidden="true"></span>
+                <span class="book-face book-front">
+                  <small>NOTEBOOK</small>
+                  <strong>{{ category }}</strong>
+                  <em>{{ category_count }} posts</em>
+                </span>
+              </button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-row" role="toolbar" aria-label="Filter notes by category">
+      <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+      {% assign rendered_categories = "" %}
+      {% for post in en_posts %}
+        {% assign category = post.categories | first | default: post.category | default: "Engineering Notes" %}
+        {% assign marker = category | append: "|" %}
+        {% unless rendered_categories contains marker %}
+          <button class="filter-button" type="button" data-filter="{{ category | escape }}" aria-pressed="false">{{ category }}</button>
+          {% assign rendered_categories = rendered_categories | append: marker %}
+        {% endunless %}
+      {% endfor %}
+    </div>
+
+    <div class="post-index">
+      {% for post in en_posts %}
+        {% assign category = post.categories | first | default: post.category | default: "Engineering Notes" %}
+        <article class="post-item" data-category="{{ category | escape }}">
+          <time datetime="{{ post.date | date_to_xmlschema }}">
+            <span>{{ post.date | date: "%d" }}</span>
+            {{ post.date | date: "%Y.%m" }}
+          </time>
+          <div class="post-item-main">
+            <p>{{ category }}</p>
+            <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+            <p class="post-excerpt">{{ post.description | default: post.excerpt | strip_html | strip_newlines | strip | truncate: 130 }}</p>
+          </div>
+          <div class="note-actions">
+            {% if post.project %}
+              {% assign rel = site.projects_en | where: "slug", post.project | first %}
+              {% if rel %}
+                <a class="read-link" href="{{ rel.url | relative_url }}" aria-label="View related project {{ rel.name | escape }}">Related Project</a>
+              {% endif %}
+            {% endif %}
+            <a class="read-link" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">Read Post</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    <p class="empty-state" hidden data-empty-state>No posts in this category yet.</p>
+  </div>
+</section>
+
+<section id="projects" class="section-band projects-section" aria-labelledby="projects-title">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">Projects</p>
+        <h2 id="projects-title">DIY Hardware &amp; Software</h2>
+      </div>
+      <p>Learn by building real things, not just reading specs.</p>
+    </div>
+    <div class="project-scene" data-project-scene>
+      <div class="project-deck" data-project-deck>
+        <div class="project-grid">
+          {% for project in site.projects_en %}
+            <a class="project-card" href="{{ project.url | relative_url }}" data-tilt-card>
+              <span class="project-icon" aria-hidden="true">{% if project.image %}<img src="{{ project.image | relative_url }}" alt="" loading="lazy">{% else %}{% include project-icon.html name=project.icon %}{% endif %}</span>
+              <span class="project-card-text">
+                <small>{{ project.name }}</small>
+                <strong>{{ project.title }}</strong>
+                <em>{{ project.stack }}</em>
+              </span>
+              <span class="project-index" aria-hidden="true">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-strip" aria-labelledby="about-strip-title">
+  <div class="container about-strip-grid">
+    <div>
+      <p class="section-kicker">About</p>
+      <h2 id="about-strip-title">Take it apart, then build it solid.</h2>
+    </div>
+    <p>Focused on Embedded Linux, audio/video pipelines, and edge AI software. Less of a showcase, more of an evolving engineering notebook.</p>
+    <a class="quiet-link" href="{{ '/en/about/' | relative_url }}">Full Introduction</a>
+  </div>
+</section>
+
+<div class="notebook-modal" role="dialog" aria-modal="true" aria-labelledby="notebook-modal-title" hidden data-notebook-modal>
+  <button class="notebook-backdrop" type="button" aria-label="Close notebook modal" data-notebook-close></button>
+  <div class="notebook-scene">
+    <div class="open-notebook">
+      <section class="notebook-page notebook-page-right" aria-label="Article index">
+        <div class="notebook-page-header">
+          <div>
+            <p class="notebook-kicker">Index</p>
+            <h3>Articles</h3>
+          </div>
+          <button class="notebook-close" type="button" data-notebook-close>Close</button>
+        </div>
+        <div class="notebook-article-list">
+          {% for post in en_posts %}
+            {% assign category = post.categories | first | default: post.category | default: "Engineering Notes" %}
+            <a class="notebook-article" href="{{ post.url | relative_url }}" data-modal-post data-category="{{ category | escape }}">
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+              <span>
+                <strong>{{ post.title }}</strong>
+                <small>{{ post.description | default: post.excerpt | strip_html | strip_newlines | strip | truncate: 96 }}</small>
+              </span>
+            </a>
+          {% endfor %}
+        </div>
+        <p class="notebook-empty" hidden data-modal-empty>No posts in this category yet.</p>
+      </section>
+      <div class="notebook-cover" data-notebook-cover>
+        <section class="notebook-cover-face notebook-cover-back" aria-label="Category description" data-cover-back>
+          <p class="notebook-kicker">Notebook</p>
+          <h3 id="notebook-modal-title" data-modal-category>Category</h3>
+          <p class="notebook-description" data-modal-description></p>
+          <div class="notebook-count">
+            <strong data-modal-count>0</strong>
+            <span>published notes</span>
+          </div>
+          <p class="notebook-hint">Select an article on the right to read the full post.</p>
+        </section>
+        <div class="notebook-cover-face notebook-cover-front" aria-hidden="true">
+          <span>FIELD NOTES</span>
+          <strong data-cover-title>Category</strong>
+          <em>Zhou Sizhao</em>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

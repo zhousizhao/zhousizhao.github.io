@@ -10,8 +10,9 @@ icon: cpu
 
 image: /assets/images/project/stm32-usb-keyboard/stm32-usb-keyboard.webp
 
-link: https://oshwhub.com/article/laboratory-stm32usb-keypad-hubei-university-of-arts-and-science-institute-of-technology?jspm=hub.zy.zp.wz3___hub.gc.zp&jlc_vid=FldYAVNURVdWBlZVQgRWXgZWQlENVgEAFgRaVgVSFAcxVlNeT1lbXlRWTlJYXztWKA4dDxMOAgNABAsL
+link: https://oshwhub.com/article/laboratory-stm32usb-keypad-hubei-university-of-arts-and-science-institute-of-technology
 
+alt_url: /en/projects/stm32-usb-keyboard/
 ---
 
 本次项目是基于STM32F103C8T6所制作的一款USB小键盘，整个作品包含了7个普通按键，一个旋转编码器，一个1.3寸OLED(0.96可选)，同时每个按键下面都有一个RGB灯可以实现类似机械键盘的氛围灯特点。
@@ -21,24 +22,24 @@ link: https://oshwhub.com/article/laboratory-stm32usb-keypad-hubei-university-of
 ### 旋转编码器电路
 
 这个电路并不是很复杂具体可以参考一下网上的一些优秀开源大佬的项目，如果没有，可以了解一下旋转编码器的工作原理一样能把电路图画出来(所以说数据手册很重要!!!)。
-![旋转编码器电路](/assets/images/project/stm32-usb-keyboard/encoder_connect.png)
+![旋转编码器电路](/assets/images/project/stm32-usb-keyboard/encoder_connect.webp)
 
 ### 单片机滤波电路
 
 不管在哪种类型的作品中IC的滤波处理是必不可少的，所以这里也需要对主控的供电引脚进行滤波处理。
-![单片机滤波电路](/assets/images/project/stm32-usb-keyboard/filter_connect.png)
+![单片机滤波电路](/assets/images/project/stm32-usb-keyboard/filter_connect.webp)
 
 ## PCB设计
-![PCB设计](/assets/images/project/stm32-usb-keyboard/pcb_top.png)
-![PCB设计](/assets/images/project/stm32-usb-keyboard/pcb_bottom.png)
+![PCB设计](/assets/images/project/stm32-usb-keyboard/pcb_top.webp)
+![PCB设计](/assets/images/project/stm32-usb-keyboard/pcb_bottom.webp)
 
 ## 原理图设计
-![原理图设计](/assets/images/project/stm32-usb-keyboard/schematic_diagram.png)
+![原理图设计](/assets/images/project/stm32-usb-keyboard/schematic_diagram.webp)
 
 ## 实物展示
-![实物展示](/assets/images/project/stm32-usb-keyboard/entity1.jpg)
-![实物展示](/assets/images/project/stm32-usb-keyboard/entity2.jpg)
-![实物展示](/assets/images/project/stm32-usb-keyboard/entity3.jpg)
+![实物展示](/assets/images/project/stm32-usb-keyboard/entity1.webp)
+![实物展示](/assets/images/project/stm32-usb-keyboard/entity2.webp)
+![实物展示](/assets/images/project/stm32-usb-keyboard/entity3.webp)
 
 ## 项目总结
 

@@ -4,6 +4,7 @@ date: 2026-09-08 17:00:00 +0800
 categories: 嵌入式Linux应用
 tags: [Linux, V4L2, 摄像头, 驱动开发, Rockchip]
 excerpt: "梳理 Linux V4L2 体系中 video、media、subdev 三类设备节点的职责差异、调试指令以及通过媒体拓扑逆向溯源数据链路的完整排查流程。"
+alt_url: /en/posts/2026/09/08/linux-v4l2-notes/
 ---
 
 ## 视频节点与媒体子系统基础

@@ -1,19 +1,27 @@
 title: 周思朝的个人博客
+title_en: "Zhou Sizhao's Blog"
 description: 记录嵌入式 Linux、音视频链路、边缘 AI 与工程实践中的判断和复盘。
+description_en: "Engineering notes on Embedded Linux, audio/video pipelines, edge AI, and hardware/software DIY projects."
 author: 周思朝
+author_en: Zhou Sizhao
 lang: zh-CN
 timezone: Asia/Shanghai
 url: https://zsz-blog.top
 baseurl: ""
 markdown: kramdown
+permalink: /posts/:year/:month/:day/:title/
 
 plugins:
   - jekyll-sitemap
+  - jekyll-feed
 
 collections:
   projects:
     output: true
     permalink: /projects/:name/
+  projects_en:
+    output: true
+    permalink: /en/projects/:name/
 
 defaults:
   - scope:
@@ -21,11 +29,26 @@ defaults:
       type: "posts"
     values:
       layout: "post"
+      lang: "zh"
+  - scope:
+      path: "_posts/en"
+      type: "posts"
+    values:
+      layout: "post"
+      lang: "en"
+      permalink: /en/posts/:year/:month/:day/:title/
   - scope:
       path: ""
       type: "projects"
     values:
       layout: "project"
+      lang: "zh"
+  - scope:
+      path: ""
+      type: "projects_en"
+    values:
+      layout: "project"
+      lang: "en"
 
 exclude:
   - .git/

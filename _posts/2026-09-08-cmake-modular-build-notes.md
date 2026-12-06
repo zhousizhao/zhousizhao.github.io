@@ -4,6 +4,7 @@ date: 2026-09-08 16:30:00 +0800
 categories: 技术栈扩展
 tags: [CMake, 技术栈扩展]
 excerpt: "CMAKE学习记录"
+alt_url: /en/posts/2026/09/08/cmake-modular-build-notes/
 ---
 ## CMAKE学习
 
@@ -22,7 +23,8 @@ excerpt: "CMAKE学习记录"
 ```cmake
 # 配置库文件搜索路径（历史遗留用法）
 link_directories(
-    ${CMAKE_SOURCE_DIR}/lib/glibc/libdrm${CMAKE_SOURCE_DIR}/lib/glibc/libcjson
+    ${CMAKE_SOURCE_DIR}/lib/glibc/libdrm
+    ${CMAKE_SOURCE_DIR}/lib/glibc/libcjson
 )
 
 # 现代 CMake 推荐：目标维度精准链接
@@ -96,7 +98,7 @@ CSRCS += $(wildcard $(LVGL_DIR)/$(LV_DRIVERS_DIR_NAME)/display/*.c)
 find_package(SDL2)
 find_package(SDL2_image)
 
-include_directories(${SDL2_INCLUDE_DIRS}${SDL2_IMAGE_INCLUDE_DIRS})
+include_directories(${SDL2_INCLUDE_DIRS} ${SDL2_IMAGE_INCLUDE_DIRS})
 
 ```
 

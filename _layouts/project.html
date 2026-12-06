@@ -1,10 +1,17 @@
 ---
 layout: default
 ---
+{% assign is_en = false %}
+{% if page.lang == "en" %}{% assign is_en = true %}{% endif %}
+{% if is_en %}
+  {% assign lang_posts = site.posts | where: "lang", "en" %}
+{% else %}
+  {% assign lang_posts = site.posts | where_exp: "p", "p.lang != 'en'" %}
+{% endif %}
 <article class="post-shell">
   <div class="article-progress" aria-hidden="true"><span></span></div>
   <div class="post-topline container">
-    <a class="quiet-link" href="{{ '/' | relative_url }}#projects">返回项目列表</a>
+    <a class="quiet-link" href="{% if is_en %}{{ '/en/' | relative_url }}#projects{% else %}{{ '/' | relative_url }}#projects{% endif %}">{% if is_en %}Back to projects{% else %}返回项目列表{% endif %}</a>
     <span>{{ page.stack }}</span>
   </div>
 
@@ -14,25 +21,25 @@ layout: default
     {% if page.excerpt %}
       <p class="post-lead">{{ page.excerpt | strip_html }}</p>
     {% endif %}
-    <div class="post-meta project-meta" aria-label="项目信息">
+    <div class="post-meta project-meta" aria-label="{% if is_en %}Project info{% else %}项目信息{% endif %}">
       <span class="project-meta-icon" aria-hidden="true">{% if page.image %}<img src="{{ page.image | relative_url }}" alt="">{% else %}{% include project-icon.html name=page.icon %}{% endif %}</span>
       <span>{{ page.stack }}</span>
       {% if page.link %}
-        <a class="quiet-link" href="{{ page.link }}" target="_blank" rel="noreferrer">查看源码</a>
+        <a class="quiet-link" href="{{ page.link }}" target="_blank" rel="noreferrer">{% if is_en %}Hardware &amp; Source{% else %}查看源码{% endif %}</a>
       {% endif %}
     </div>
   </header>
 
   <details class="post-toc-inline container" data-post-toc-inline hidden>
-    <summary>本页目录</summary>
-    <nav class="post-toc-list" aria-label="本页目录" data-post-toc-mobile></nav>
+    <summary>{% if is_en %}Page Contents{% else %}本页目录{% endif %}</summary>
+    <nav class="post-toc-list" aria-label="{% if is_en %}Page Contents{% else %}本页目录{% endif %}" data-post-toc-mobile></nav>
   </details>
 
   <div class="post-body">
     <aside class="post-side">
       <div class="post-toc" data-post-toc hidden>
-        <p class="post-toc-title">本页目录</p>
-        <nav class="post-toc-list" aria-label="本页目录" data-post-toc-desktop></nav>
+        <p class="post-toc-title">{% if is_en %}Contents{% else %}本页目录{% endif %}</p>
+        <nav class="post-toc-list" aria-label="{% if is_en %}Contents{% else %}本页目录{% endif %}" data-post-toc-desktop></nav>
       </div>
     </aside>
     <div class="post-content">
@@ -40,11 +47,11 @@ layout: default
     </div>
   </div>
 
-  {% assign related_posts = site.posts | where: "project", page.slug %}
+  {% assign related_posts = lang_posts | where: "project", page.slug %}
   {% if related_posts.size > 0 %}
     <div class="container project-related">
-      <p class="project-related-title">相关文章</p>
-      <nav class="post-neighbors project-related-grid" aria-label="相关文章">
+      <p class="project-related-title">{% if is_en %}Related Notes{% else %}相关文章{% endif %}</p>
+      <nav class="post-neighbors project-related-grid" aria-label="{% if is_en %}Related Notes{% else %}相关文章{% endif %}">
         {% for rp in related_posts %}
           <a class="neighbor-link" href="{{ rp.url | relative_url }}">
             <span>{{ rp.date | date: "%Y.%m.%d" }}</span>
